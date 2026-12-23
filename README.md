@@ -138,7 +138,7 @@ The `screenshots/` folder is ready for your own captured UI screenshots (Home, T
 
 
 ## Screenshots
-![Home](screenshots/home.png)
-![Text Analysis](screenshots/text.png)
-![Image Analysis](screenshots/image.png)
-![Dashboard](screenshots/dashboard.png)
+![Home](screenshots/Home.png)
+![Text Analysis](screenshots/Text%20Analysis.png)
+![Image Analysis](screenshots/Image%20Analysis.png)
+![Dashboard](screenshots/Dashboard.png)
