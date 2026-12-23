@@ -2,6 +2,9 @@
 
 A web app that checks whether English news text or a screenshot looks **Likely Real**, **Likely Fake** or **Uncertain**. It judges writing style and does **not** verify facts.
 
+**Live demo:** https://fake-news-sajan.streamlit.app/
+
+
 ## Screenshots
 ![Home](screenshots/Home.png)
 ![Text Analysis](screenshots/Text%20Analysis.png)
