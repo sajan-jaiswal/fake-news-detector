@@ -1,0 +1,272 @@
+{
+  "best_model": "Calibrated Linear SVM",
+  "selection_metric": "5-fold CV F1-score (training data only)",
+  "label_mapping": {
+    "0": "Fake",
+    "1": "Real"
+  },
+  "split": {
+    "total_articles": 38600,
+    "train_articles": 30880,
+    "train_fake": 13925,
+    "train_real": 16955,
+    "test_articles": 7720,
+    "test_fake": 3481,
+    "test_real": 4239
+  },
+  "models": {
+    "Logistic Regression": {
+      "cv_accuracy": 0.9794041450777204,
+      "cv_accuracy_std": 0.0011236626666384412,
+      "cv_precision": 0.9760821627316613,
+      "cv_recall": 0.986670598643468,
+      "cv_f1": 0.9813463822525584,
+      "cv_f1_std": 0.0010043995022557142,
+      "test_accuracy": 0.977979274611399,
+      "test_precision": 0.9719322662955231,
+      "test_recall": 0.9884406699693324,
+      "test_f1": 0.9801169590643275,
+      "confusion_matrix": [
+        [
+          3360,
+          121
+        ],
+        [
+          49,
+          4190
+        ]
+      ]
+    },
+    "Naive Bayes": {
+      "cv_accuracy": 0.944009067357513,
+      "cv_accuracy_std": 0.0016365646073177877,
+      "cv_precision": 0.9539685816248185,
+      "cv_recall": 0.9435564730168091,
+      "cv_f1": 0.9487324902549201,
+      "cv_f1_std": 0.0014948338095663268,
+      "test_accuracy": 0.939119170984456,
+      "test_precision": 0.9477310525065337,
+      "test_recall": 0.9410238263741448,
+      "test_f1": 0.9443655303030303,
+      "confusion_matrix": [
+        [
+          3261,
+          220
+        ],
+        [
+          250,
+          3989
+        ]
+      ]
+    },
+    "Random Forest": {
+      "cv_accuracy": 0.9654792746113989,
+      "cv_accuracy_std": 0.0008344623527671743,
+      "cv_precision": 0.9678548121835446,
+      "cv_recall": 0.9693305809495725,
+      "cv_f1": 0.9685879552601009,
+      "cv_f1_std": 0.0007568339175615819,
+      "test_accuracy": 0.966580310880829,
+      "test_precision": 0.9643107067879636,
+      "test_recall": 0.9752300070771408,
+      "test_f1": 0.9697396199859254,
+      "confusion_matrix": [
+        [
+          3328,
+          153
+        ],
+        [
+          105,
+          4134
+        ]
+      ]
+    },
+    "Calibrated Linear SVM": {
+      "cv_accuracy": 0.9859455958549223,
+      "cv_accuracy_std": 0.0009407926843480571,
+      "cv_precision": 0.9862262090068301,
+      "cv_recall": 0.9882040695959894,
+      "cv_f1": 0.9872139057638216,
+      "cv_f1_std": 0.0008606427661334687,
+      "test_accuracy": 0.9858808290155441,
+      "test_precision": 0.9831539541413196,
+      "test_recall": 0.9912715263033735,
+      "test_f1": 0.987196053095266,
+      "confusion_matrix": [
+        [
+          3409,
+          72
+        ],
+        [
+          37,
+          4202
+        ]
+      ]
+    }
+  },
+  "top_words_source": "Calibrated Linear SVM",
+  "top_fake_words": [
+    {
+      "word": "gop",
+      "weight": -3.5399
+    },
+    {
+      "word": "president trump",
+      "weight": -3.2946
+    },
+    {
+      "word": "us",
+      "weight": -3.0979
+    },
+    {
+      "word": "obama",
+      "weight": -2.8349
+    },
+    {
+      "word": "sen",
+      "weight": -2.6657
+    },
+    {
+      "word": "even",
+      "weight": -2.5306
+    },
+    {
+      "word": "hillary",
+      "weight": -2.4017
+    },
+    {
+      "word": "rep",
+      "weight": -2.2856
+    },
+    {
+      "word": "mr",
+      "weight": -2.2549
+    },
+    {
+      "word": "president obama",
+      "weight": -2.2013
+    },
+    {
+      "word": "america",
+      "weight": -2.127
+    },
+    {
+      "word": "reportedly",
+      "weight": -1.8321
+    },
+    {
+      "word": "isis",
+      "weight": -1.6701
+    },
+    {
+      "word": "reports",
+      "weight": -1.6508
+    },
+    {
+      "word": "entire",
+      "weight": -1.5647
+    },
+    {
+      "word": "like",
+      "weight": -1.5575
+    },
+    {
+      "word": "gov",
+      "weight": -1.5542
+    },
+    {
+      "word": "terror",
+      "weight": -1.5491
+    },
+    {
+      "word": "comes",
+      "weight": -1.5216
+    },
+    {
+      "word": "apparently",
+      "weight": -1.4542
+    }
+  ],
+  "top_real_words": [
+    {
+      "word": "said",
+      "weight": 7.3984
+    },
+    {
+      "word": "president donald",
+      "weight": 4.4036
+    },
+    {
+      "word": "president barack",
+      "weight": 2.4181
+    },
+    {
+      "word": "republican",
+      "weight": 2.0163
+    },
+    {
+      "word": "said statement",
+      "weight": 1.7895
+    },
+    {
+      "word": "news conference",
+      "weight": 1.6697
+    },
+    {
+      "word": "democrat hillary",
+      "weight": 1.6053
+    },
+    {
+      "word": "democratic",
+      "weight": 1.5573
+    },
+    {
+      "word": "rival",
+      "weight": 1.5531
+    },
+    {
+      "word": "told reporters",
+      "weight": 1.4189
+    },
+    {
+      "word": "spokesman",
+      "weight": 1.4166
+    },
+    {
+      "word": "reporters",
+      "weight": 1.3899
+    },
+    {
+      "word": "representative",
+      "weight": 1.3846
+    },
+    {
+      "word": "house representatives",
+      "weight": 1.3748
+    },
+    {
+      "word": "km",
+      "weight": 1.3574
+    },
+    {
+      "word": "minister",
+      "weight": 1.3532
+    },
+    {
+      "word": "republican donald",
+      "weight": 1.3179
+    },
+    {
+      "word": "showed",
+      "weight": 1.3123
+    },
+    {
+      "word": "saying",
+      "weight": 1.3006
+    },
+    {
+      "word": "told",
+      "weight": 1.2903
+    }
+  ]
+}

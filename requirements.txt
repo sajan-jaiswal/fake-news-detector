@@ -1,0 +1,18 @@
+# Pinned versions verified in venv (Python 3.13.17)
+
+# Stage 1 (dataset loading and cleaning)
+pandas==3.1.2
+
+# Stage 2 (NLP preprocessing, model training, evaluation, saving)
+numpy==2.5.5
+nltk==3.10.4
+scikit-learn==1.7.2
+matplotlib==3.11.2
+joblib==1.6.0
+
+# Stage 3 (web app)
+streamlit==1.69.0
+
+# Stage 4 (OCR)
+pytesseract==0.3.13
+Pillow==13.0.0

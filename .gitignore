@@ -1,0 +1,41 @@
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Raw and cleaned datasets (download separately from Kaggle)
+data/*.csv
+
+# Local SQLite database files
+database/*.db
+database/*.sqlite
+database/*.sqlite3
+
+# Python caches and bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Previous model / report backups
+models/v1_best_model.joblib
+reports/v1_backup/
+
+# Archives
+*.zip
+
+# Secrets and local environment files
+.env
+.env.*
+*.pem
+*.key
+
+# OS and editor artifacts
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# Note: models/best_model.joblib (~1.33 MiB, well under 100 MB) is intentionally tracked.

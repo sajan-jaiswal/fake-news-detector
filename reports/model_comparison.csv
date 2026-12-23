@@ -1,0 +1,5 @@
+Model,CV Accuracy,CV Precision,CV Recall,CV F1,Test Accuracy,Test Precision,Test Recall,Test F1,Selected
+Logistic Regression,0.9794,0.9761,0.9867,0.9813,0.978,0.9719,0.9884,0.9801,
+Naive Bayes,0.944,0.954,0.9436,0.9487,0.9391,0.9477,0.941,0.9444,
+Random Forest,0.9655,0.9679,0.9693,0.9686,0.9666,0.9643,0.9752,0.9697,
+Calibrated Linear SVM,0.9859,0.9862,0.9882,0.9872,0.9859,0.9832,0.9913,0.9872,YES
