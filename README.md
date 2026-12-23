@@ -135,3 +135,10 @@ The `screenshots/` folder is ready for your own captured UI screenshots (Home, T
 ├── requirements.txt              # Pinned Python dependencies
 └── .gitignore
 ```
+
+
+## Screenshots
+![Home](screenshots/home.png)
+![Text Analysis](screenshots/text.png)
+![Image Analysis](screenshots/image.png)
+![Dashboard](screenshots/dashboard.png)
