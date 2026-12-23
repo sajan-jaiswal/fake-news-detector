@@ -183,3 +183,22 @@ def preprocess_text(text: str) -> str:
 def preprocess_batch(texts):
     """Apply preprocess_text to a list/Series of texts (used inside Pipeline)."""
     return [preprocess_text(t) for t in texts]
+
+
+def ensure_nltk_stopwords() -> list[str]:
+    """
+    Return NLTK English stopwords, downloading the corpus automatically if missing.
+
+    Returns an empty list (without crashing) if the download fails offline.
+    """
+    import nltk
+    from nltk.corpus import stopwords
+
+    try:
+        return sorted(set(stopwords.words("english")))
+    except LookupError:
+        try:
+            nltk.download("stopwords", quiet=True)
+            return sorted(set(stopwords.words("english")))
+        except Exception:
+            return []

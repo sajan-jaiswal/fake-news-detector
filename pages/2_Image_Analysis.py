@@ -18,7 +18,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 if str(BASE_DIR) not in sys.path:
     sys.path.insert(0, str(BASE_DIR))
 
-from src.database import save_analysis
+from src.database import record_analysis
 from src.ocr import extract_text_from_image
 from src.predict import format_confidence, load_model, predict_news
 from src.ui import apply_theme, render_disclaimer, render_hero, render_result_card
@@ -124,7 +124,7 @@ if uploaded_file is not None:
             else:
                 # Save exactly one record when the user clicks Analyze (not on page refresh)
                 try:
-                    save_analysis(
+                    record_analysis(
                         text=edited_text,
                         input_type="image",
                         prediction=result["label"],

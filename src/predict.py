@@ -23,7 +23,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 if str(BASE_DIR) not in sys.path:
     sys.path.insert(0, str(BASE_DIR))
 
-from src.text_utils import preprocess_text
+from src.text_utils import ensure_nltk_stopwords, preprocess_text
 
 MODEL_PATH = BASE_DIR / "models" / "best_model.joblib"
 
@@ -43,12 +43,14 @@ def format_confidence(confidence_percent: float) -> str:
 
 
 def load_model(model_path: Path = MODEL_PATH):
-    """Load the saved end-to-end scikit-learn Pipeline from disk."""
+    """Ensure NLTK stopwords are available if missing, then load the saved Pipeline."""
     if not model_path.exists():
         raise FileNotFoundError(
             f"Trained model not found at: {model_path}\n"
             "Please run src/train_model.py first."
         )
+    # Download NLTK stopwords automatically if missing (non-blocking if offline)
+    ensure_nltk_stopwords()
     return joblib.load(model_path)
 
 

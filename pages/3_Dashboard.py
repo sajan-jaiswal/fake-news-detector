@@ -21,7 +21,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 if str(BASE_DIR) not in sys.path:
     sys.path.insert(0, str(BASE_DIR))
 
-from src.database import get_counts
+from src.database import fetch_counts, is_cloud_environment
 from src.ui import (
     ACCENT_CYAN,
     CARD_COLOR,
@@ -75,7 +75,11 @@ def style_dark_axes(fig, ax, title: str, ylabel: str = "") -> None:
 # 1. Analysis History Summary (from SQLite)
 # ---------------------------------------------------------
 st.subheader("Your Analysis Summary")
-counts = get_counts()
+if is_cloud_environment():
+    st.caption("Online session mode: counts reflect only your private browser session.")
+else:
+    st.caption("Local mode: counts are loaded from SQLite (`database/history.db`).")
+counts = fetch_counts()
 
 c1, c2, c3, c4 = st.columns(4)
 c1.metric("Total Analyses", counts["total"])

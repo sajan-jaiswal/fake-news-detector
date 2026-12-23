@@ -14,7 +14,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 if str(BASE_DIR) not in sys.path:
     sys.path.insert(0, str(BASE_DIR))
 
-from src.database import save_analysis
+from src.database import record_analysis
 from src.predict import format_confidence, load_model, predict_news
 from src.ui import apply_theme, render_disclaimer, render_hero, render_result_card
 
@@ -73,7 +73,7 @@ if analyze_clicked:
     else:
         # Save exactly one record when the user clicks Analyze (not on page refresh)
         try:
-            save_analysis(
+            record_analysis(
                 text=news_text,
                 input_type="text",
                 prediction=result["label"],

@@ -1,21 +1,27 @@
 """
 OCR helper using Tesseract OCR (English only).
 
-Automatically detects Tesseract from:
-1. System PATH (works across Windows, macOS, and Linux)
-2. Default Windows installation paths (Program Files / Program Files (x86))
+Works on Linux (including Streamlit Community Cloud), macOS, and Windows:
+1. Checks system PATH first ("tesseract")
+2. Falls back to standard Linux paths (/usr/bin/tesseract, /usr/local/bin/tesseract)
+3. Falls back to default Windows install locations on Windows only
 """
 
+import os
 from pathlib import Path
 import re
 import shutil
 from PIL import Image, ImageOps, UnidentifiedImageError
 import pytesseract
 
-# Default Windows fallback paths checked if "tesseract" is not on PATH
 DEFAULT_WINDOWS_PATHS = (
     Path(r"C:\Program Files\Tesseract-OCR\tesseract.exe"),
     Path(r"C:\Program Files (x86)\Tesseract-OCR\tesseract.exe"),
+)
+
+DEFAULT_LINUX_PATHS = (
+    Path("/usr/bin/tesseract"),
+    Path("/usr/local/bin/tesseract"),
 )
 
 # Allowed image formats reported by Pillow (JPG and JPEG are both "JPEG")
@@ -26,12 +32,13 @@ HAS_ENGLISH_LETTERS = re.compile(r"[A-Za-z]")
 
 
 def find_tesseract_path() -> Path | None:
-    """Return the Tesseract executable path from PATH or default Windows locations."""
+    """Return the Tesseract executable path from PATH or OS-specific defaults."""
     on_path = shutil.which("tesseract")
     if on_path:
         return Path(on_path)
 
-    for candidate in DEFAULT_WINDOWS_PATHS:
+    candidates = DEFAULT_WINDOWS_PATHS if os.name == "nt" else DEFAULT_LINUX_PATHS
+    for candidate in candidates:
         if candidate.exists():
             return candidate
 
@@ -42,10 +49,15 @@ def check_tesseract_installed() -> Path:
     """Locate Tesseract, configure pytesseract, or raise a clear error if missing."""
     tesseract_path = find_tesseract_path()
     if tesseract_path is None:
+        if os.name == "nt":
+            hint = "Install it with: winget install --id UB-Mannheim.TesseractOCR"
+        else:
+            hint = (
+                "Install it with: sudo apt install tesseract-ocr "
+                "(or ensure packages.txt includes 'tesseract-ocr' on Streamlit Community Cloud)."
+            )
         raise FileNotFoundError(
-            "Tesseract OCR was not found on PATH or in the default Windows location "
-            "(C:\\Program Files\\Tesseract-OCR\\tesseract.exe).\n"
-            "Install it with: winget install --id UB-Mannheim.TesseractOCR"
+            f"Tesseract OCR was not found on PATH or in the default system location. {hint}"
         )
     pytesseract.pytesseract.tesseract_cmd = str(tesseract_path)
     return tesseract_path

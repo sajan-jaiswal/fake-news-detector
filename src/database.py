@@ -1,26 +1,54 @@
 """
-Stage 5: SQLite database helper for saving and reading analysis history.
+Storage helper for analysis history and dashboard counts.
 
-Database file location: database/history.db
-Every function accepts an optional db_path argument so tests can use a
-temporary database without polluting the user's real history.
+- Locally: uses SQLite (database/history.db).
+- Online (Streamlit Community Cloud): uses per-visitor Streamlit session state
+  so each visitor sees only their own history and dashboard counts.
+
+You can override detection manually with the environment variable:
+    APP_STORAGE_MODE=session   (force per-visitor session state)
+    APP_STORAGE_MODE=sqlite    (force local SQLite)
 """
 
 from contextlib import closing
 from datetime import datetime
+import os
 from pathlib import Path
 import sqlite3
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_DB_PATH = BASE_DIR / "database" / "history.db"
+SESSION_KEY = "session_history"
 
+
+def is_cloud_environment() -> bool:
+    """Return True when running on Streamlit Community Cloud (or forced to session mode)."""
+    override = os.environ.get("APP_STORAGE_MODE", "").strip().lower()
+    if override == "session":
+        return True
+    if override == "sqlite":
+        return False
+
+    # Streamlit Community Cloud indicators
+    if os.environ.get("STREAMLIT_SHARING_MODE"):
+        return True
+    if os.environ.get("STREAMLIT_RUNTIME_ENV", "").strip().lower() == "cloud":
+        return True
+    if Path("/mount/src").exists():
+        return True
+    return False
+
+
+# ---------------------------------------------------------
+# Local SQLite functions (kept intact for local use & tests)
+# ---------------------------------------------------------
 
 def _connect(db_path: Path = DEFAULT_DB_PATH) -> sqlite3.Connection:
     """Ensure the database folder exists, open SQLite connection, and return it."""
     db_path = Path(db_path)
     db_path.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(db_path)
-    conn.row_factory = sqlite3.Row  # Lets us access columns by name
+    conn.row_factory = sqlite3.Row
     return conn
 
 
@@ -49,19 +77,7 @@ def save_analysis(
     confidence: float,
     db_path: Path = DEFAULT_DB_PATH,
 ) -> int:
-    """
-    Save one completed analysis record to SQLite.
-
-    Args:
-        text: The full analyzed English text.
-        input_type: "text" or "image".
-        prediction: "Likely Real", "Likely Fake", or "Uncertain".
-        confidence: Confidence percentage (0.0 to 100.0).
-        db_path: Optional path to SQLite database file.
-
-    Returns:
-        The new row ID.
-    """
+    """Save one completed analysis record to local SQLite and return its row ID."""
     init_db(db_path)
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     with closing(_connect(db_path)) as conn:
@@ -77,7 +93,7 @@ def save_analysis(
 
 
 def get_history(db_path: Path = DEFAULT_DB_PATH) -> list[dict]:
-    """Return all saved analyses, newest first. Returns [] if the database is empty."""
+    """Return all saved SQLite analyses, newest first. Returns [] if empty."""
     init_db(db_path)
     with closing(_connect(db_path)) as conn:
         rows = conn.execute(
@@ -91,10 +107,7 @@ def get_history(db_path: Path = DEFAULT_DB_PATH) -> list[dict]:
 
 
 def get_counts(db_path: Path = DEFAULT_DB_PATH) -> dict[str, int]:
-    """
-    Return total and per-category prediction counts.
-    Handles an empty database safely by returning all zeros.
-    """
+    """Return total and per-category counts from local SQLite."""
     init_db(db_path)
     counts = {
         "total": 0,
@@ -119,3 +132,70 @@ def get_counts(db_path: Path = DEFAULT_DB_PATH) -> dict[str, int]:
             counts[label] += cnt
 
     return counts
+
+
+# ---------------------------------------------------------
+# Mode-aware helpers used by the Streamlit pages
+#   - Online -> per-visitor st.session_state (private)
+#   - Local  -> SQLite database/history.db
+# ---------------------------------------------------------
+
+def _get_session_list() -> list[dict]:
+    """Get or initialize this visitor's private history list in session state."""
+    import streamlit as st
+
+    if SESSION_KEY not in st.session_state:
+        st.session_state[SESSION_KEY] = []
+    return st.session_state[SESSION_KEY]
+
+
+def record_analysis(
+    text: str,
+    input_type: str,
+    prediction: str,
+    confidence: float,
+    db_path: Path = DEFAULT_DB_PATH,
+) -> int:
+    """Save one record to session state (online) or SQLite (local)."""
+    if is_cloud_environment():
+        items = _get_session_list()
+        new_id = len(items) + 1
+        items.append(
+            {
+                "id": new_id,
+                "text": text.strip(),
+                "input_type": input_type,
+                "prediction": prediction,
+                "confidence": float(confidence),
+                "created_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            }
+        )
+        return new_id
+
+    return save_analysis(text, input_type, prediction, confidence, db_path=db_path)
+
+
+def fetch_history(db_path: Path = DEFAULT_DB_PATH) -> list[dict]:
+    """Return history newest first from session state (online) or SQLite (local)."""
+    if is_cloud_environment():
+        return list(reversed(_get_session_list()))
+    return get_history(db_path=db_path)
+
+
+def fetch_counts(db_path: Path = DEFAULT_DB_PATH) -> dict[str, int]:
+    """Return counts from session state (online) or SQLite (local)."""
+    if is_cloud_environment():
+        counts = {
+            "total": 0,
+            "Likely Real": 0,
+            "Likely Fake": 0,
+            "Uncertain": 0,
+        }
+        for item in _get_session_list():
+            label = item["prediction"]
+            counts["total"] += 1
+            if label in counts:
+                counts[label] += 1
+        return counts
+
+    return get_counts(db_path=db_path)

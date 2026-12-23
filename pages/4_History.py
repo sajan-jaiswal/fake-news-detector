@@ -14,7 +14,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 if str(BASE_DIR) not in sys.path:
     sys.path.insert(0, str(BASE_DIR))
 
-from src.database import get_history
+from src.database import fetch_history, is_cloud_environment
 from src.predict import format_confidence
 from src.ui import apply_theme, render_hero
 
@@ -31,7 +31,12 @@ render_hero(
     "Past predictions stored locally in SQLite, listed newest first.",
 )
 
-records = get_history()
+if is_cloud_environment():
+    st.caption("Online session mode: history is private to your browser session and resets when you leave.")
+else:
+    st.caption("Local mode: history is stored in SQLite (`database/history.db`).")
+
+records = fetch_history()
 
 if not records:
     st.info(
